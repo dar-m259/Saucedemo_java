@@ -6,20 +6,19 @@ import org.openqa.selenium.WebDriver;
 /**
  * Страница авторизации */
 
-public class LoginPage {
+public class LoginPage extends BasePage {
     private final By loginInput = By.id("user-name");
     private final By passwordInput = By.id("password");
     private final By submitBtn = By.id("login-button");
     private final By error = By.cssSelector(".error-message-container");
     private final By errorText = By.xpath("//h3[@data-test='error']");
-    WebDriver driver;
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
     public void open() {
-        driver.get("https://www.saucedemo.com/");
+        driver.get(BASE_URL);
     }
 
     public void login(String username, String password) {
@@ -34,5 +33,10 @@ public class LoginPage {
 
     public String getErrorMsgText() {
         return driver.findElement(errorText).getText();
+    }
+
+    public void authorizeUser(String username, String password) {
+        open();
+        login(username, password);
     }
 }
