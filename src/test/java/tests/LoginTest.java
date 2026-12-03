@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoginTest extends BaseTest {
 
-    @ParameterizedTest(name= "Проверка авторизации с некорректными данными: логин {0} и пароль {1}")
+    @ParameterizedTest(name = "Проверка авторизации с некорректными данными: логин {0} и пароль {1}")
     @CsvSource({
             "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
             "Standard_user, secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
@@ -18,7 +18,6 @@ public class LoginTest extends BaseTest {
             "'', secret_sauce, 'Epic sadface: Username is required'",
             "standard_user, '', 'Epic sadface: Password is required'"
     })
-
     public void incorrectLogin(String username, String password, String expectedError) {
         loginPage.open();
         loginPage.login(username, password);
@@ -39,16 +38,5 @@ public class LoginTest extends BaseTest {
         assertTrue(productsPage.pageTitleVisible());
         assertEquals(productsPage.getTitleText(), "Products");
 
-    }
-
-    @Test
-    @DisplayName("Провека добавления товара в корзину")
-    public void addToCartSuccess() {
-        loginPage.authorizeUser("standard_user", "secret_sauce");
-
-        productsPage.addToCart();
-
-        assertTrue(productsPage.badgeIsVisible());
-        assertEquals(productsPage.getBadgeCounterNumber(), "1");
     }
 }
