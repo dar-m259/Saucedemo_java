@@ -35,7 +35,7 @@ public class ProductsPage extends BasePage {
         return driver.findElement(badge).isDisplayed();
     }
 
-    public String badgeNumber() {
+    public String getBadgeCounterNumber() {
         return driver.findElement(badge).getText();
     }
 }

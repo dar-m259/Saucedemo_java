@@ -4,7 +4,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.openqa.selenium.By;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -50,6 +49,6 @@ public class LoginTest extends BaseTest {
         productsPage.addToCart();
 
         assertTrue(productsPage.badgeIsVisible());
-        assertEquals(productsPage.badgeNumber(), "1");
+        assertEquals(productsPage.getBadgeCounterNumber(), "1");
     }
 }
