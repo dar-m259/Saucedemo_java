@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CartPage extends BasePage {
+    private final By products = By.cssSelector(".inventory_item_name");
     private final By checkoutButton = By.id("checkout");
 
     public CartPage(WebDriver driver) {
@@ -15,7 +16,7 @@ public class CartPage extends BasePage {
     }
 
     public ArrayList<String> getProductsNames() {
-        List<WebElement> allProducts = driver.findElements(By.cssSelector(".inventory_item_name"));
+        List<WebElement> allProducts = driver.findElements(products);
         ArrayList<String> names = new ArrayList<>();
         for (WebElement product : allProducts) {
             names.add(product.getText());
