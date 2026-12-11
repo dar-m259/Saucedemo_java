@@ -2,9 +2,11 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import user.User;
 
 /**
- * Страница авторизации */
+ * Страница авторизации
+ */
 
 public class LoginPage extends BasePage {
     private final By loginInput = By.id("user-name");
@@ -21,9 +23,9 @@ public class LoginPage extends BasePage {
         driver.get(BASE_URL);
     }
 
-    public void login(String username, String password) {
-        driver.findElement(loginInput).sendKeys(username);
-        driver.findElement(passwordInput).sendKeys(password);
+    public void login(User user) {
+        driver.findElement(loginInput).sendKeys(user.getUsername());
+        driver.findElement(passwordInput).sendKeys(user.getPassword());
         driver.findElement(submitBtn).click();
     }
 
@@ -35,8 +37,8 @@ public class LoginPage extends BasePage {
         return driver.findElement(errorText).getText();
     }
 
-    public void authorizeUser(String username, String password) {
+    public void authorizeUser(User user) {
         open();
-        login(username, password);
+        login(user);
     }
 }
