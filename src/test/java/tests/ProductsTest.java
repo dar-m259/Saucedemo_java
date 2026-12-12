@@ -27,7 +27,7 @@ public class ProductsTest extends BaseTest {
         productsPage.addToCart(productList.get(0));
 
         assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals(productsPage.getCartCounterValue(), "1");
+        assertEquals("1", productsPage.getCartCounterValue());
     }
 
     @Test
@@ -36,7 +36,7 @@ public class ProductsTest extends BaseTest {
         productsPage.addMultipleToCart(productList);
 
         assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals(productsPage.getCartCounterValue(), String.valueOf(productList.size()));
+        assertEquals(String.valueOf(productList.size()), productsPage.getCartCounterValue());
     }
 
     @Test
@@ -44,8 +44,8 @@ public class ProductsTest extends BaseTest {
     public void checkCartCounterColor() {
         productsPage.addToCart(productList.get(0));
 
-        assertEquals(productsPage.getCartCounterColor("color"), COLOR_WHITE_RGBA.getColor());
-        assertEquals(productsPage.getCartCounterColor("background-color"), COLOR_RED_RGBA.getColor());
+        assertEquals(COLOR_WHITE_RGBA.getColor(), productsPage.getCartCounterColor("color"));
+        assertEquals(COLOR_RED_RGBA.getColor(), productsPage.getCartCounterColor("background-color"));
     }
 
     @Test
@@ -55,7 +55,7 @@ public class ProductsTest extends BaseTest {
 
         assertTrue(productsPage.findAddToCartButton(productList.get(0)).isEmpty());
         assertTrue(productsPage.removeButtonIsVisible());
-        assertEquals(productsPage.getRemoveButtonText(), REMOVE_BUTTON.getButtonText());
+        assertEquals(REMOVE_BUTTON.getButtonText(), productsPage.getRemoveButtonText());
     }
 
     @Test
@@ -63,8 +63,8 @@ public class ProductsTest extends BaseTest {
     public void checkRemoveButtonColor() {
         productsPage.addToCart(productList.get(0));
 
-        assertEquals(productsPage.getRemoveButtonColor("color"), COLOR_RED_RGBA.getColor());
-        assertEquals(productsPage.getRemoveButtonColor("background-color"), COLOR_WHITE_RGBA.getColor());
-        assertEquals(productsPage.getRemoveButtonColor("border"), "1px solid %s".formatted(COLOR_RED_RGB.getColor()));
+        assertEquals(COLOR_RED_RGBA.getColor(), productsPage.getRemoveButtonColor("color"));
+        assertEquals(COLOR_WHITE_RGBA.getColor(), productsPage.getRemoveButtonColor("background-color"));
+        assertEquals("1px solid %s".formatted(COLOR_RED_RGB.getColor()), productsPage.getRemoveButtonColor("border"));
     }
 }

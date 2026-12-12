@@ -31,15 +31,15 @@ public class CartTest extends BaseTest {
     public void productsAddedToCart() {
         assertTrue(cartPage.pageTitleVisible());
         assertEquals(CART.getDisplayName(), cartPage.getTitleText());
-        assertTrue(cartPage.getProductsNames().equals(productList));
+        assertEquals(productList, cartPage.getProductsNames());
     }
 
     @Test
     @DisplayName("Проверка цвета кнопки Checkout")
     public void checkCheckoutButtonColor() {
         assertTrue(cartPage.checkoutButtonIsVisible());
-        assertEquals(cartPage.getCheckoutButtonText(), CHECKOUT_BUTTON.getButtonText());
-        assertEquals(cartPage.getCheckoutButtonColor("color"), COLOR_GRAY_RGBA.getColor());
-        assertEquals(cartPage.getCheckoutButtonColor("background-color"), COLOR_GREEN_RGBA.getColor());
+        assertEquals(CHECKOUT_BUTTON.getButtonText(), cartPage.getCheckoutButtonText());
+        assertEquals(COLOR_GRAY_RGBA.getColor(), cartPage.getCheckoutButtonColor("color"));
+        assertEquals(COLOR_GREEN_RGBA.getColor(), cartPage.getCheckoutButtonColor("background-color"));
     }
 }

@@ -21,7 +21,7 @@ public class LoginTest extends BaseTest {
         loginPage.login(error.getUser());
 
         assertTrue(loginPage.errorMsgVisible());
-        assertEquals(loginPage.getErrorMsgText(), error.getErrorMessage());
+        assertEquals(error.getErrorMessage(), loginPage.getErrorMsgText());
     }
 
     @Test
@@ -30,7 +30,7 @@ public class LoginTest extends BaseTest {
         loginPage.open();
         loginPage.login(standardUser());
 
-        assertEquals(productsPage.currentUrl(), PropertyReader.getProperty("saucedemo.urlInventory"));
+        assertEquals(PropertyReader.getProperty("saucedemo.urlInventory"), productsPage.currentUrl());
         assertTrue(productsPage.currentUrl().contains(PropertyReader.getProperty("saucedemo.urlInventoryPart")));
 
         assertTrue(productsPage.pageTitleVisible());
