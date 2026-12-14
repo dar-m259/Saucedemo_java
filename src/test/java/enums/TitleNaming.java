@@ -7,7 +7,8 @@ import lombok.Getter;
 @Getter
 public enum TitleNaming {
     PRODUCTS("Products"),
-    CART("Your Cart");
+    CART("Your Cart"),
+    CHECKOUT("Checkout: Your Information");
 
     private final String displayName;
 }

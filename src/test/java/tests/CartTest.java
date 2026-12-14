@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,10 +11,14 @@ import static enums.ButtonNaming.CHECKOUT_BUTTON;
 import static enums.ElementColors.COLOR_GRAY_RGBA;
 import static enums.ElementColors.COLOR_GREEN_RGBA;
 import static enums.TitleNaming.CART;
+import static enums.TitleNaming.CHECKOUT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.standardUser;
 
+@Epic("Страница корзины Your Cart")
+@Feature("Проверка добавленных товаров и оформления заказа")
+@Owner("Daria Momatyuk")
 public class CartTest extends BaseTest {
     List<String> productList =
             List.of("Sauce Labs Backpack", "Sauce Labs Bike Light",
@@ -26,18 +31,35 @@ public class CartTest extends BaseTest {
         productsPage.clickCartIcon();
     }
 
+    @Story("Продукты в корзине соответствуют добаввленным")
     @Test
-    @DisplayName("Проверяется, что список продуктов в корзине соответствует добавленному")
+    @Severity(SeverityLevel.BLOCKER)
+    @DisplayName("Продукты в корзине соответствуют добаввленным")
     public void productsAddedToCart() {
         assertTrue(cartPage.pageTitleVisible());
         assertEquals(CART.getDisplayName(), cartPage.getTitleText());
         assertEquals(productList, cartPage.getProductsNames());
     }
 
+    @Story("Проверка оформления заказа")
     @Test
+    @Description("Проверяется наличие кнопки Checkout и переход на страницу оформления заказа при клике по ней")
+    @Severity(SeverityLevel.BLOCKER)
+    @DisplayName("Проверка оформления заказа")
+    public void checkoutProductsSuccess () {
+        assertTrue(cartPage.checkoutButtonIsVisible());
+
+        cartPage.checkoutProducts();
+
+        assertTrue(checkoutPage.pageTitleVisible());
+        assertEquals(CHECKOUT.getDisplayName(), checkoutPage.getTitleText());
+    }
+
+    @Story("Проверка цвета кнопки Checkout")
+    @Test
+    @Severity(SeverityLevel.MINOR)
     @DisplayName("Проверка цвета кнопки Checkout")
     public void checkCheckoutButtonColor() {
-        assertTrue(cartPage.checkoutButtonIsVisible());
         assertEquals(CHECKOUT_BUTTON.getButtonText(), cartPage.getCheckoutButtonText());
         assertEquals(COLOR_GRAY_RGBA.getColor(), cartPage.getCheckoutButtonColor("color"));
         assertEquals(COLOR_GREEN_RGBA.getColor(), cartPage.getCheckoutButtonColor("background-color"));
