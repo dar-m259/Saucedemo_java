@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -17,15 +18,18 @@ public class CartPage extends BasePage {
         super(driver);
     }
 
+    @Step("Проверить видимость заголовка страницы")
     public boolean pageTitleVisible() {
         wait.until((ExpectedConditions.visibilityOfElementLocated(title)));
         return driver.findElement(title).isDisplayed();
     }
 
+    @Step("Получить текст заголовка страницы")
     public String getTitleText() {
         return driver.findElement(title).getText();
     }
 
+    @Step("Получить список названий продуктов")
     public ArrayList<String> getProductsNames() {
         List<WebElement> allProducts = driver.findElements(products);
         ArrayList<String> names = new ArrayList<>();
@@ -35,14 +39,22 @@ public class CartPage extends BasePage {
         return names;
     }
 
+    @Step("Проверить видимость кнопки Checkout")
     public boolean checkoutButtonIsVisible() {
         return driver.findElement(checkoutButton).isDisplayed();
     }
 
+    @Step("Нажать кнопку Checkout")
+    public void checkoutProducts() {
+        driver.findElement(checkoutButton).click();
+    }
+
+    @Step("Получить текст кнопки Checkout")
     public String getCheckoutButtonText() {
         return driver.findElement(checkoutButton).getText();
     }
 
+    @Step("Получить цвет кнопки Checkout")
     public String getCheckoutButtonColor(String color) {
         return driver.findElement(checkoutButton).getCssValue(color);
     }

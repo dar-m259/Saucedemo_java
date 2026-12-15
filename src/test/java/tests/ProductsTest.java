@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -11,6 +12,9 @@ import static enums.ElementColors.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static user.UserFactory.standardUser;
 
+@Epic("Страница товаров Products")
+@Feature("Добавление товаров в корзину")
+@Owner("Daria Momatyuk")
 public class ProductsTest extends BaseTest {
     List<String> productList =
             List.of("Sauce Labs Backpack", "Sauce Labs Bike Light",
@@ -21,8 +25,10 @@ public class ProductsTest extends BaseTest {
         loginPage.authorizeUser(standardUser());
     }
 
+    @Story("Проверка добавления одного товара в корзину")
     @Test
-    @DisplayName("Провека добавления одного товара в корзину")
+    @Severity(SeverityLevel.BLOCKER)
+    @DisplayName("Проверка добавления одного товара в корзину")
     public void addOneProductToCart() {
         productsPage.addToCart(productList.get(0));
 
@@ -30,8 +36,10 @@ public class ProductsTest extends BaseTest {
         assertEquals("1", productsPage.getCartCounterValue());
     }
 
+    @Story("Проверка добавления нескольких товаров в корзину")
     @Test
-    @DisplayName("Провека добавления нескольких товаров в корзину")
+    @Severity(SeverityLevel.CRITICAL)
+    @DisplayName("Проверка добавления нескольких товаров в корзину")
     public void addMultipleProductsToCart() {
         productsPage.addMultipleToCart(productList);
 
@@ -39,7 +47,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(String.valueOf(productList.size()), productsPage.getCartCounterValue());
     }
 
+    @Story("Проверка цвета счетчика корзины")
     @Test
+    @Severity(SeverityLevel.MINOR)
     @DisplayName("Проверка цвета счетчика корзины")
     public void checkCartCounterColor() {
         productsPage.addToCart(productList.get(0));
@@ -48,8 +58,11 @@ public class ProductsTest extends BaseTest {
         assertEquals(COLOR_RED_RGBA.getColor(), productsPage.getCartCounterColor("background-color"));
     }
 
+    @Story("Проверка изменения кнопки Add to cart на Remove")
     @Test
-    @DisplayName("Проверка изменения кнопки на Remove после добавления товара в корзину")
+    @Description("Проверяет изменение кнопки Add to cart на Remove после добавления товара в корзину")
+    @Severity(SeverityLevel.CRITICAL)
+    @DisplayName("Проверка изменения кнопки Add to cart на Remove")
     public void addButtonChangesToRemove() {
         productsPage.addToCart(productList.get(0));
 
@@ -58,7 +71,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(REMOVE_BUTTON.getButtonText(), productsPage.getRemoveButtonText());
     }
 
+    @Story("Проверка цвета кнопки Remove")
     @Test
+    @Severity(SeverityLevel.MINOR)
     @DisplayName("Проверка цвета кнопки Remove")
     public void checkRemoveButtonColor() {
         productsPage.addToCart(productList.get(0));
