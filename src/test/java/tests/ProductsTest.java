@@ -26,9 +26,9 @@ public class ProductsTest extends BaseTest {
     }
 
     @Story("Проверка добавления одного товара в корзину")
-    @Test
     @Severity(SeverityLevel.BLOCKER)
     @DisplayName("Проверка добавления одного товара в корзину")
+    @Test
     public void addOneProductToCart() {
         productsPage.addToCart(productList.get(0));
 
@@ -37,9 +37,9 @@ public class ProductsTest extends BaseTest {
     }
 
     @Story("Проверка добавления нескольких товаров в корзину")
-    @Test
     @Severity(SeverityLevel.CRITICAL)
     @DisplayName("Проверка добавления нескольких товаров в корзину")
+    @Test
     public void addMultipleProductsToCart() {
         productsPage.addMultipleToCart(productList);
 
@@ -48,9 +48,9 @@ public class ProductsTest extends BaseTest {
     }
 
     @Story("Проверка цвета счетчика корзины")
-    @Test
     @Severity(SeverityLevel.MINOR)
     @DisplayName("Проверка цвета счетчика корзины")
+    @Test
     public void checkCartCounterColor() {
         productsPage.addToCart(productList.get(0));
 
@@ -59,10 +59,10 @@ public class ProductsTest extends BaseTest {
     }
 
     @Story("Проверка изменения кнопки Add to cart на Remove")
-    @Test
-    @Description("Проверяет изменение кнопки Add to cart на Remove после добавления товара в корзину")
     @Severity(SeverityLevel.CRITICAL)
     @DisplayName("Проверка изменения кнопки Add to cart на Remove")
+    @Description("Проверяет изменение кнопки Add to cart на Remove после добавления товара в корзину")
+    @Test
     public void addButtonChangesToRemove() {
         productsPage.addToCart(productList.get(0));
 
@@ -72,9 +72,9 @@ public class ProductsTest extends BaseTest {
     }
 
     @Story("Проверка цвета кнопки Remove")
-    @Test
     @Severity(SeverityLevel.MINOR)
     @DisplayName("Проверка цвета кнопки Remove")
+    @Test
     public void checkRemoveButtonColor() {
         productsPage.addToCart(productList.get(0));
 

@@ -32,9 +32,9 @@ public class LoginTest extends BaseTest {
     }
 
     @Story("Проверка авторизации с корректными данными")
-    @Test
     @Severity(SeverityLevel.BLOCKER)
     @DisplayName("Проверка авторизации с корректными данными")
+    @Test
     public void correctLogin() {
         loginPage.open();
         loginPage.login(standardUser());

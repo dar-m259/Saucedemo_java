@@ -3,3 +3,4 @@ target/
 build/
 *.inl
 *.xml
+/.allure

@@ -32,9 +32,9 @@ public class CartTest extends BaseTest {
     }
 
     @Story("Продукты в корзине соответствуют добаввленным")
-    @Test
     @Severity(SeverityLevel.BLOCKER)
     @DisplayName("Продукты в корзине соответствуют добаввленным")
+    @Test
     public void productsAddedToCart() {
         assertTrue(cartPage.pageTitleVisible());
         assertEquals(CART.getDisplayName(), cartPage.getTitleText());
@@ -42,10 +42,10 @@ public class CartTest extends BaseTest {
     }
 
     @Story("Проверка оформления заказа")
-    @Test
-    @Description("Проверяется наличие кнопки Checkout и переход на страницу оформления заказа при клике по ней")
     @Severity(SeverityLevel.BLOCKER)
     @DisplayName("Проверка оформления заказа")
+    @Description("Проверяется наличие кнопки Checkout и переход на страницу оформления заказа при клике по ней")
+    @Test
     public void checkoutProductsSuccess () {
         assertTrue(cartPage.checkoutButtonIsVisible());
 
@@ -56,9 +56,9 @@ public class CartTest extends BaseTest {
     }
 
     @Story("Проверка цвета кнопки Checkout")
-    @Test
     @Severity(SeverityLevel.MINOR)
     @DisplayName("Проверка цвета кнопки Checkout")
+    @Test
     public void checkCheckoutButtonColor() {
         assertEquals(CHECKOUT_BUTTON.getButtonText(), cartPage.getCheckoutButtonText());
         assertEquals(COLOR_GRAY_RGBA.getColor(), cartPage.getCheckoutButtonColor("color"));
