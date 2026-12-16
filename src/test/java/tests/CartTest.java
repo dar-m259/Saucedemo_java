@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -12,22 +13,24 @@ import static enums.ElementColors.COLOR_GRAY_RGBA;
 import static enums.ElementColors.COLOR_GREEN_RGBA;
 import static enums.TitleNaming.CART;
 import static enums.TitleNaming.CHECKOUT;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.standardUser;
 
 @Epic("Страница корзины Your Cart")
 @Feature("Проверка добавленных товаров и оформления заказа")
 @Owner("Daria Momatyuk")
 public class CartTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
     List<String> productList =
             List.of("Sauce Labs Backpack", "Sauce Labs Bike Light",
                     "Test.allTheThings() T-Shirt (Red)");
 
     @BeforeEach
     public void addProductsAndClickCart() {
-        loginPage.authorizeUser(standardUser());
-        productsPage.addMultipleToCart(productList);
+        loginPage.open()
+                .setLoginInput(standardUser())
+                .setPasswordInput(standardUser())
+                .login()
+                .addMultipleToCart(productList);
         productsPage.clickCartIcon();
     }
 
@@ -36,9 +39,10 @@ public class CartTest extends BaseTest {
     @DisplayName("Продукты в корзине соответствуют добаввленным")
     @Test
     public void productsAddedToCart() {
-        assertTrue(cartPage.pageTitleVisible());
-        assertEquals(CART.getDisplayName(), cartPage.getTitleText());
-        assertEquals(productList, cartPage.getProductsNames());
+        softly.assertThat(cartPage.pageTitleVisible()).isTrue();
+        softly.assertThat(cartPage.getTitleText()).isEqualTo(CART.getDisplayName());
+        softly.assertThat(cartPage.getProductsNames()).isEqualTo(productList);
+        softly.assertAll();
     }
 
     @Story("Проверка оформления заказа")
@@ -47,12 +51,13 @@ public class CartTest extends BaseTest {
     @Description("Проверяется наличие кнопки Checkout и переход на страницу оформления заказа при клике по ней")
     @Test
     public void checkoutProductsSuccess () {
-        assertTrue(cartPage.checkoutButtonIsVisible());
+        softly.assertThat(cartPage.checkoutButtonIsVisible()).isTrue();
 
         cartPage.checkoutProducts();
 
-        assertTrue(checkoutPage.pageTitleVisible());
-        assertEquals(CHECKOUT.getDisplayName(), checkoutPage.getTitleText());
+        softly.assertThat(checkoutPage.pageTitleVisible()).isTrue();
+        softly.assertThat(checkoutPage.getTitleText()).isEqualTo(CHECKOUT.getDisplayName());
+        softly.assertAll();
     }
 
     @Story("Проверка цвета кнопки Checkout")
@@ -60,8 +65,9 @@ public class CartTest extends BaseTest {
     @DisplayName("Проверка цвета кнопки Checkout")
     @Test
     public void checkCheckoutButtonColor() {
-        assertEquals(CHECKOUT_BUTTON.getButtonText(), cartPage.getCheckoutButtonText());
-        assertEquals(COLOR_GRAY_RGBA.getColor(), cartPage.getCheckoutButtonColor("color"));
-        assertEquals(COLOR_GREEN_RGBA.getColor(), cartPage.getCheckoutButtonColor("background-color"));
+        softly.assertThat(cartPage.getCheckoutButtonText()).isEqualTo(CHECKOUT_BUTTON.getButtonText());
+        softly.assertThat(cartPage.getCheckoutButtonColor("color")).isEqualTo(COLOR_GRAY_RGBA.getColor());
+        softly.assertThat(cartPage.getCheckoutButtonColor("background-color")).isEqualTo(COLOR_GREEN_RGBA.getColor());
+        softly.assertAll();
     }
 }

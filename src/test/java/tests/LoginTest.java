@@ -2,6 +2,7 @@ package tests;
 
 import enums.ErrorMsg;
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -9,14 +10,14 @@ import org.junit.jupiter.params.provider.EnumSource;
 import utils.PropertyReader;
 
 import static enums.TitleNaming.PRODUCTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.standardUser;
 
 @Epic("Страница авторизации")
 @Feature("Авторизация")
 @Owner("Daria Momatyuk")
 public class LoginTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
+
     @Story("Проверка авторизации с некорректными данными")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Проверка авторизации с некорректными данными: " +
@@ -24,11 +25,14 @@ public class LoginTest extends BaseTest {
     @ParameterizedTest(name = "Проверка авторизации с некорректными данными: логин {0} и пароль {1}")
     @EnumSource(ErrorMsg.class)
     public void incorrectLogin(ErrorMsg error) {
-        loginPage.open();
-        loginPage.login(error.getUser());
+        loginPage.open()
+                .setLoginInput(error.getUser())
+                .setPasswordInput(error.getUser())
+                .login();
 
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals(error.getErrorMessage(), loginPage.getErrorMsgText());
+        softly.assertThat(loginPage.errorMsgVisible()).isTrue();
+        softly.assertThat(loginPage.getErrorMsgText()).isEqualTo(error.getErrorMessage());
+        softly.assertAll();
     }
 
     @Story("Проверка авторизации с корректными данными")
@@ -36,14 +40,17 @@ public class LoginTest extends BaseTest {
     @DisplayName("Проверка авторизации с корректными данными")
     @Test
     public void correctLogin() {
-        loginPage.open();
-        loginPage.login(standardUser());
+        loginPage.open()
+                .setLoginInput(standardUser())
+                .setPasswordInput(standardUser())
+                .login();
 
-        assertEquals(PropertyReader.getProperty("saucedemo.urlInventory"), productsPage.currentUrl());
-        assertTrue(productsPage.currentUrl().contains(PropertyReader.getProperty("saucedemo.urlInventoryPart")));
+        softly.assertThat(productsPage.currentUrl()).isEqualTo(PropertyReader.getProperty("saucedemo.urlInventory"));
+        softly.assertThat(productsPage.currentUrl().contains(PropertyReader.getProperty("saucedemo.urlInventoryPart")))
+                .isTrue();
 
-        assertTrue(productsPage.pageTitleVisible());
-        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText());
-
+        softly.assertThat(productsPage.pageTitleVisible()).isTrue();
+        softly.assertThat(productsPage.getTitleText()).isEqualTo(PRODUCTS.getDisplayName());
+        softly.assertAll();
     }
 }

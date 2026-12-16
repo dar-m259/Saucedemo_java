@@ -17,11 +17,14 @@ import java.time.Duration;
 
 @ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
-    public WebDriver driver;
-    LoginPage loginPage;
-    ProductsPage productsPage;
-    CartPage cartPage;
-    CheckoutPage checkoutPage;
+
+    private static final ThreadLocal<WebDriver> DRIVER =
+            new ThreadLocal<>();
+
+    protected LoginPage loginPage;
+    protected ProductsPage productsPage;
+    protected CartPage cartPage;
+    protected CheckoutPage checkoutPage;
 
     @BeforeEach
     public void setUp() {
@@ -30,7 +33,9 @@ public class BaseTest {
         options.addArguments("headless");
         options.addArguments("guest");
 
-        driver = new ChromeDriver(options);
+        WebDriver driver = new ChromeDriver(options);
+        DRIVER.set(driver);
+
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
@@ -38,9 +43,20 @@ public class BaseTest {
         checkoutPage = new CheckoutPage(driver);
     }
 
+    public WebDriver getDriver() {
+        return DRIVER.get();
+    }
+
     @Step("Закрыть браузер")
     @AfterEach
     public void tearDown() {
-        driver.quit();
+        WebDriver driver = DRIVER.get();
+        if (driver != null) {
+            try {
+                driver.quit();
+            } finally {
+                DRIVER.remove();
+            }
+        }
     }
 }

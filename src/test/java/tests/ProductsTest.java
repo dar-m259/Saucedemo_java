@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,20 +10,23 @@ import java.util.List;
 
 import static enums.ButtonNaming.REMOVE_BUTTON;
 import static enums.ElementColors.*;
-import static org.junit.jupiter.api.Assertions.*;
 import static user.UserFactory.standardUser;
 
 @Epic("Страница товаров Products")
 @Feature("Добавление товаров в корзину")
 @Owner("Daria Momatyuk")
 public class ProductsTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
     List<String> productList =
             List.of("Sauce Labs Backpack", "Sauce Labs Bike Light",
                     "Test.allTheThings() T-Shirt (Red)");
 
     @BeforeEach
     public void loginUser() {
-        loginPage.authorizeUser(standardUser());
+        loginPage.open()
+                .setLoginInput(standardUser())
+                .setPasswordInput(standardUser())
+                .login();
     }
 
     @Story("Проверка добавления одного товара в корзину")
@@ -32,8 +36,9 @@ public class ProductsTest extends BaseTest {
     public void addOneProductToCart() {
         productsPage.addToCart(productList.get(0));
 
-        assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals("1", productsPage.getCartCounterValue());
+        softly.assertThat(productsPage.cartCounterIsVisible()).isTrue();
+        softly.assertThat(productsPage.getCartCounterValue()).isEqualTo("1");
+        softly.assertAll();
     }
 
     @Story("Проверка добавления нескольких товаров в корзину")
@@ -43,8 +48,9 @@ public class ProductsTest extends BaseTest {
     public void addMultipleProductsToCart() {
         productsPage.addMultipleToCart(productList);
 
-        assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals(String.valueOf(productList.size()), productsPage.getCartCounterValue());
+        softly.assertThat(productsPage.cartCounterIsVisible()).isTrue();
+        softly.assertThat(productsPage.getCartCounterValue()).isEqualTo(String.valueOf(productList.size()));
+        softly.assertAll();
     }
 
     @Story("Проверка цвета счетчика корзины")
@@ -54,8 +60,9 @@ public class ProductsTest extends BaseTest {
     public void checkCartCounterColor() {
         productsPage.addToCart(productList.get(0));
 
-        assertEquals(COLOR_WHITE_RGBA.getColor(), productsPage.getCartCounterColor("color"));
-        assertEquals(COLOR_RED_RGBA.getColor(), productsPage.getCartCounterColor("background-color"));
+        softly.assertThat(productsPage.getCartCounterColor("color")).isEqualTo(COLOR_WHITE_RGBA.getColor());
+        softly.assertThat(productsPage.getCartCounterColor("background-color")).isEqualTo(COLOR_RED_RGBA.getColor());
+        softly.assertAll();
     }
 
     @Story("Проверка изменения кнопки Add to cart на Remove")
@@ -66,9 +73,10 @@ public class ProductsTest extends BaseTest {
     public void addButtonChangesToRemove() {
         productsPage.addToCart(productList.get(0));
 
-        assertTrue(productsPage.findAddToCartButton(productList.get(0)).isEmpty());
-        assertTrue(productsPage.removeButtonIsVisible());
-        assertEquals(REMOVE_BUTTON.getButtonText(), productsPage.getRemoveButtonText());
+        softly.assertThat(productsPage.findAddToCartButton(productList.get(0)).isEmpty()).isTrue();
+        softly.assertThat(productsPage.removeButtonIsVisible()).isTrue();
+        softly.assertThat(productsPage.getRemoveButtonText()).isEqualTo(REMOVE_BUTTON.getButtonText());
+        softly.assertAll();
     }
 
     @Story("Проверка цвета кнопки Remove")
@@ -78,8 +86,10 @@ public class ProductsTest extends BaseTest {
     public void checkRemoveButtonColor() {
         productsPage.addToCart(productList.get(0));
 
-        assertEquals(COLOR_RED_RGBA.getColor(), productsPage.getRemoveButtonColor("color"));
-        assertEquals(COLOR_WHITE_RGBA.getColor(), productsPage.getRemoveButtonColor("background-color"));
-        assertEquals("1px solid %s".formatted(COLOR_RED_RGB.getColor()), productsPage.getRemoveButtonColor("border"));
+        softly.assertThat(productsPage.getRemoveButtonColor("color")).isEqualTo(COLOR_RED_RGBA.getColor());
+        softly.assertThat(productsPage.getRemoveButtonColor("background-color")).isEqualTo(COLOR_WHITE_RGBA.getColor());
+        softly.assertThat(productsPage.getRemoveButtonColor("border"))
+                .isEqualTo("1px solid %s".formatted(COLOR_RED_RGB.getColor()));
+        softly.assertAll();
     }
 }
