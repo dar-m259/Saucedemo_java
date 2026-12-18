@@ -34,9 +34,9 @@ public class CartTest extends BaseTest {
         productsPage.clickCartIcon();
     }
 
-    @Story("Продукты в корзине соответствуют добаввленным")
+    @Story("Продукты в корзине соответствуют добавленным")
     @Severity(SeverityLevel.BLOCKER)
-    @DisplayName("Продукты в корзине соответствуют добаввленным")
+    @DisplayName("Продукты в корзине соответствуют добавленным")
     @Test
     public void productsAddedToCart() {
         softly.assertThat(cartPage.pageTitleVisible()).isTrue();

@@ -17,15 +17,14 @@ import java.time.Duration;
 
 @ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
-
     private static final ThreadLocal<WebDriver> DRIVER =
             new ThreadLocal<>();
-
     protected LoginPage loginPage;
     protected ProductsPage productsPage;
     protected CartPage cartPage;
     protected CheckoutPage checkoutPage;
 
+    @Step("Открыть страницу в браузере")
     @BeforeEach
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
