@@ -21,15 +21,27 @@ public class LoginPage extends BasePage {
     }
 
     @Step("Открыть страницу")
-    public void open() {
+    public LoginPage open() {
         driver.get(BASE_URL);
+        return this;
     }
 
-    @Step("Авторизовать пользователя под кредами: = {user.username}, {user.password}")
-    public void login(User user) {
+    @Step("Ввести логин: {user.username}")
+    public LoginPage setLoginInput(User user) {
         driver.findElement(loginInput).sendKeys(user.getUsername());
+        return this;
+    }
+
+    @Step("Ввести пароль: {user.password}")
+    public LoginPage setPasswordInput(User user) {
         driver.findElement(passwordInput).sendKeys(user.getPassword());
+        return this;
+    }
+
+    @Step("Авторизовать пользователя")
+    public ProductsPage login() {
         driver.findElement(submitBtn).click();
+        return new ProductsPage(driver);
     }
 
     @Step("Проверить видимость сообщения об ошибке")
@@ -40,11 +52,5 @@ public class LoginPage extends BasePage {
     @Step("Получить текст сообщения об ошибке")
     public String getErrorMsgText() {
         return driver.findElement(errorText).getText();
-    }
-
-    @Step("Открыть страницу и авторизовать пользователя под кредами: = {user.username}, {user.password}")
-    public void authorizeUser(User user) {
-        open();
-        login(user);
     }
 }
