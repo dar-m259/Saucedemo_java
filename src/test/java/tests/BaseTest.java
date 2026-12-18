@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.Step;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,6 +24,8 @@ public class BaseTest {
     protected ProductsPage productsPage;
     protected CartPage cartPage;
     protected CheckoutPage checkoutPage;
+
+    SoftAssertions softly = new SoftAssertions();
 
     @Step("Открыть страницу в браузере")
     @BeforeEach

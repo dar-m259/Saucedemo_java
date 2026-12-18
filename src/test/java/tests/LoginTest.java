@@ -2,7 +2,6 @@ package tests;
 
 import enums.ErrorMsg;
 import io.qameta.allure.*;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -16,8 +15,6 @@ import static user.UserFactory.standardUser;
 @Feature("Авторизация")
 @Owner("Daria Momatyuk")
 public class LoginTest extends BaseTest {
-    SoftAssertions softly = new SoftAssertions();
-
     @Story("Проверка авторизации с некорректными данными")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Проверка авторизации с некорректными данными: " +

@@ -1,7 +1,6 @@
 package tests;
 
 import io.qameta.allure.*;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -19,7 +18,6 @@ import static user.UserFactory.standardUser;
 @Feature("Проверка добавленных товаров и оформления заказа")
 @Owner("Daria Momatyuk")
 public class CartTest extends BaseTest {
-    SoftAssertions softly = new SoftAssertions();
     List<String> productList =
             List.of("Sauce Labs Backpack", "Sauce Labs Bike Light",
                     "Test.allTheThings() T-Shirt (Red)");
