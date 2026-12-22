@@ -9,6 +9,10 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Страница корзины
+ */
+
 public class CartPage extends BasePage {
     private final By title = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
     private final By products = By.cssSelector(".inventory_item_name");

@@ -5,6 +5,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+/**
+ * Страница оформления заказа
+ */
+
 public class CheckoutPage extends BasePage {
     private final By title = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
 
